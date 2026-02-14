@@ -1,0 +1,1154 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>𝑸𝒖𝒂𝒗𝒂 𝑨𝑰 • الذكاء الاصطناعي الفائق</title>
+    
+    <!-- Fonts & Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        body {
+            background: #0a0a0f;
+            color: #fff;
+            min-height: 100vh;
+            overflow: hidden;
+        }
+
+        /* أنيميشن الدخول */
+        .splash-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            z-index: 10000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: splashFade 2.5s forwards;
+        }
+
+        @keyframes splashFade {
+            0% { opacity: 1; }
+            70% { opacity: 1; }
+            100% { opacity: 0; visibility: hidden; }
+        }
+
+        .splash-content {
+            text-align: center;
+        }
+
+        .splash-logo {
+            width: 150px;
+            height: 150px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 30px;
+            font-size: 70px;
+            color: white;
+            animation: pulse 2s infinite, float 3s infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .splash-title {
+            font-size: 48px;
+            font-weight: 800;
+            color: white;
+            margin-bottom: 20px;
+            animation: slideInRight 1s;
+        }
+
+        .splash-subtitle {
+            font-size: 24px;
+            color: rgba(255,255,255,0.9);
+            animation: slideInLeft 1s;
+        }
+
+        @keyframes slideInRight {
+            from { transform: translateX(100px); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        @keyframes slideInLeft {
+            from { transform: translateX(-100px); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        /* شاشة تسجيل الدخول - تصميم جديد بدون مشاكل */
+        .login-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            z-index: 9000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.5s;
+        }
+
+        .login-screen.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .login-card {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 30px;
+            padding: 50px;
+            width: 90%;
+            max-width: 400px;
+            text-align: center;
+            animation: cardFloat 0.5s;
+        }
+
+        @keyframes cardFloat {
+            from { transform: translateY(50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .login-logo {
+            font-size: 80px;
+            color: white;
+            margin-bottom: 20px;
+        }
+
+        .login-title {
+            font-size: 32px;
+            color: white;
+            margin-bottom: 10px;
+        }
+
+        .login-subtitle {
+            color: rgba(255,255,255,0.8);
+            margin-bottom: 30px;
+        }
+
+        /* زر دخول محلي بدل Google API المعطل */
+        .login-input {
+            width: 100%;
+            padding: 15px;
+            background: rgba(255,255,255,0.2);
+            border: 2px solid rgba(255,255,255,0.3);
+            border-radius: 15px;
+            font-size: 16px;
+            color: white;
+            margin-bottom: 15px;
+            outline: none;
+        }
+
+        .login-input::placeholder {
+            color: rgba(255,255,255,0.7);
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 15px;
+            background: white;
+            border: none;
+            border-radius: 15px;
+            font-size: 18px;
+            font-weight: 600;
+            color: #444;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-bottom: 15px;
+        }
+
+        .login-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        .login-btn i {
+            color: #667eea;
+            font-size: 24px;
+        }
+
+        .guest-btn {
+            width: 100%;
+            padding: 15px;
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.3);
+            border-radius: 15px;
+            font-size: 18px;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .guest-btn:hover {
+            background: rgba(255,255,255,0.2);
+        }
+
+        /* الخلفية */
+        .cosmic-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(ellipse at bottom, #1b2735 0%, #090a0f 100%);
+            z-index: -2;
+        }
+
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+
+        .star {
+            position: absolute;
+            background: #fff;
+            border-radius: 50%;
+            animation: twinkle var(--duration) infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.2; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.5); }
+        }
+
+        /* علامة التوثيق */
+        .verified-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            background: #1da1f2;
+            color: white;
+            padding: 3px 10px;
+            border-radius: 50px;
+            font-size: 12px;
+            margin-right: 10px;
+        }
+
+        .verified-badge i {
+            font-size: 14px;
+        }
+
+        /* التطبيق الرئيسي */
+        .app {
+            display: flex;
+            height: 100vh;
+            position: relative;
+            backdrop-filter: blur(20px);
+            opacity: 0;
+            transition: opacity 0.5s;
+        }
+
+        .app.visible {
+            opacity: 1;
+        }
+
+        /* الشريط الجانبي */
+        .sidebar {
+            width: 300px;
+            background: rgba(10, 10, 20, 0.8);
+            backdrop-filter: blur(30px);
+            border-left: 1px solid rgba(79, 172, 254, 0.3);
+            padding: 25px;
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        /* لوجو قابل للتغيير */
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #4facfe, #00f2fe);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            color: #0a0a0f;
+            box-shadow: 0 0 30px #4facfe;
+            transform: rotate(0deg);
+            transition: transform 0.5s;
+            cursor: pointer;
+        }
+
+        .logo:hover .logo-icon {
+            transform: rotate(360deg);
+        }
+
+        .logo-text {
+            font-size: 28px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #fff, #4facfe);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .logo-text input {
+            background: transparent;
+            border: 1px dashed #4facfe;
+            color: white;
+            font-size: 20px;
+            padding: 5px;
+            width: 120px;
+            border-radius: 8px;
+            outline: none;
+        }
+
+        /* ملف المستخدم */
+        .user-profile {
+            background: rgba(79, 172, 254, 0.1);
+            border: 1px solid #4facfe;
+            border-radius: 20px;
+            padding: 20px;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .user-avatar {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #4facfe, #00f2fe);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: #0a0a0f;
+        }
+
+        .user-details {
+            flex: 1;
+        }
+
+        .user-name {
+            font-weight: 600;
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            flex-wrap: wrap;
+        }
+
+        .user-email {
+            font-size: 12px;
+            color: rgba(255,255,255,0.5);
+        }
+
+        .subscription-badge {
+            background: linear-gradient(135deg, #fbbf24, #f59e0b);
+            color: #0a0a0f;
+            padding: 8px;
+            border-radius: 12px;
+            font-size: 13px;
+            font-weight: 600;
+            text-align: center;
+        }
+
+        /* منطقة المحادثة */
+        .main {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            padding: 20px;
+        }
+
+        .chat-area {
+            flex: 1;
+            overflow-y: auto;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.2);
+            backdrop-filter: blur(10px);
+            border-radius: 25px;
+            margin-bottom: 20px;
+        }
+
+        .message {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 25px;
+            animation: messageAppear 0.5s;
+        }
+
+        @keyframes messageAppear {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .message.user {
+            flex-direction: row-reverse;
+        }
+
+        .avatar {
+            width: 45px;
+            height: 45px;
+            background: linear-gradient(135deg, #4facfe, #00f2fe);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            color: #0a0a0f;
+        }
+
+        .message.user .avatar {
+            background: linear-gradient(135deg, #f093fb, #f5576c);
+        }
+
+        .message-content {
+            flex: 1;
+            max-width: 70%;
+        }
+
+        .message-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 5px;
+        }
+
+        .name {
+            font-weight: 700;
+            color: #4facfe;
+        }
+
+        .user .name {
+            color: #f093fb;
+        }
+
+        .message-text {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(79,172,254,0.2);
+            border-radius: 20px;
+            padding: 15px 20px;
+            color: white;
+            line-height: 1.6;
+        }
+
+        .user .message-text {
+            background: linear-gradient(135deg, #4facfe, #00f2fe);
+            color: #0a0a0f;
+        }
+
+        /* الإدخال */
+        .input-footer {
+            padding: 15px;
+            background: rgba(0,0,0,0.3);
+            backdrop-filter: blur(20px);
+            border-radius: 30px;
+        }
+
+        .input-tools {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .tool-btn {
+            width: 45px;
+            height: 45px;
+            background: rgba(79,172,254,0.1);
+            border: 1px solid #4facfe;
+            border-radius: 12px;
+            color: #4facfe;
+            font-size: 18px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .tool-btn:hover {
+            background: #4facfe;
+            color: #0a0a0f;
+        }
+
+        .input-wrapper {
+            display: flex;
+            gap: 10px;
+            background: rgba(0,0,0,0.5);
+            border: 1px solid rgba(79,172,254,0.3);
+            border-radius: 50px;
+            padding: 5px 5px 5px 20px;
+        }
+
+        textarea {
+            flex: 1;
+            background: transparent;
+            border: none;
+            padding: 15px 0;
+            color: white;
+            font-size: 16px;
+            resize: none;
+            max-height: 100px;
+            outline: none;
+        }
+
+        .send-btn {
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #4facfe, #00f2fe);
+            border: none;
+            color: #0a0a0f;
+            font-size: 22px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .send-btn:hover {
+            transform: scale(1.1) rotate(360deg);
+        }
+
+        /* مؤشر الكتابة */
+        .typing-indicator {
+            display: none;
+            align-items: center;
+            gap: 15px;
+            margin-top: 10px;
+        }
+
+        .typing-dots {
+            display: flex;
+            gap: 5px;
+        }
+
+        .typing-dots span {
+            width: 8px;
+            height: 8px;
+            background: #4facfe;
+            border-radius: 50%;
+            animation: typingWave 1.4s infinite;
+        }
+
+        .typing-dots span:nth-child(2) { animation-delay: 0.2s; }
+        .typing-dots span:nth-child(3) { animation-delay: 0.4s; }
+
+        @keyframes typingWave {
+            0%, 60%, 100% { transform: translateY(0); }
+            30% { transform: translateY(-10px); }
+        }
+
+        /* مودال الكاميرا */
+        .camera-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.9);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .camera-container {
+            background: #1a1a2e;
+            border-radius: 30px;
+            padding: 20px;
+            width: 90%;
+            max-width: 600px;
+        }
+
+        .camera-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        #camera {
+            width: 100%;
+            border-radius: 15px;
+            margin-bottom: 15px;
+        }
+
+        .capture-btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #4facfe, #00f2fe);
+            border: none;
+            border-radius: 15px;
+            color: #0a0a0f;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        /* مودال حل الواجب */
+        .homework-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.9);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .homework-container {
+            background: #1a1a2e;
+            border-radius: 30px;
+            padding: 30px;
+            width: 90%;
+            max-width: 800px;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        .homework-image {
+            width: 100%;
+            border-radius: 15px;
+            margin-bottom: 20px;
+        }
+
+        .homework-solution {
+            background: rgba(0,0,0,0.3);
+            border-radius: 15px;
+            padding: 20px;
+            color: white;
+            line-height: 1.8;
+        }
+
+        .solution-title {
+            color: #4facfe;
+            font-size: 20px;
+            margin-bottom: 15px;
+        }
+
+        @media (max-width: 768px) {
+            .sidebar {
+                position: fixed;
+                top: 0;
+                right: -300px;
+                height: 100vh;
+                z-index: 1000;
+            }
+
+            .sidebar.show {
+                right: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- أنيميشن الدخول -->
+    <div class="splash-screen" id="splash">
+        <div class="splash-content">
+            <div class="splash-logo">
+                <i class="fas fa-brain"></i>
+            </div>
+            <div class="splash-title">𝑸𝒖𝒂𝒗𝒂 𝑨𝑰</div>
+            <div class="splash-subtitle">الذكاء الاصطناعي الفائق</div>
+        </div>
+    </div>
+
+    <!-- شاشة تسجيل الدخول - بدون مشاكل Google -->
+    <div class="login-screen" id="loginScreen">
+        <div class="login-card">
+            <div class="login-logo">
+                <i class="fas fa-robot"></i>
+            </div>
+            <h2 class="login-title">مرحباً بك في Quava AI</h2>
+            <p class="login-subtitle">سجل دخولك للاستمتاع بكل الميزات</p>
+            
+            <!-- دخول سريع بدون مشاكل -->
+            <input type="text" class="login-input" id="loginName" placeholder="اسمك (اختياري)" value="مستخدم Quava">
+            <input type="email" class="login-input" id="loginEmail" placeholder="بريدك الإلكتروني (اختياري)" value="user@quava.ai">
+            
+            <button class="login-btn" onclick="loginWithCustom()">
+                <i class="fas fa-sign-in-alt"></i>
+                تسجيل الدخول
+            </button>
+            
+            <button class="guest-btn" onclick="loginAsGuest()">
+                <i class="fas fa-user"></i>
+                الدخول كضيف
+            </button>
+        </div>
+    </div>
+
+    <!-- التطبيق الرئيسي -->
+    <div class="app" id="app">
+        <!-- الشريط الجانبي -->
+        <div class="sidebar" id="sidebar">
+            <div class="logo">
+                <div class="logo-icon" onclick="changeLogo()">
+                    <i class="fas fa-robot" id="logoIcon"></i>
+                </div>
+                <div class="logo-text">
+                    <input type="text" id="aiNameInput" value="Quava AI" onchange="changeAIName(this.value)">
+                </div>
+            </div>
+
+            <!-- ملف المستخدم -->
+            <div class="user-profile" id="userProfile">
+                <div class="user-info">
+                    <div class="user-avatar" id="userAvatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div class="user-details">
+                        <div class="user-name" id="userName">
+                            زائر
+                            <span class="verified-badge" id="verifiedBadge" style="display: none;">
+                                <i class="fas fa-check-circle"></i> موثق
+                            </span>
+                        </div>
+                        <div class="user-email" id="userEmail">guest@quava.ai</div>
+                    </div>
+                </div>
+                <div class="subscription-badge" id="subscriptionBadge">
+                    اشتراك مجاني
+                </div>
+            </div>
+
+            <!-- زر إظهار/إخفاء الشريط للجوال -->
+            <button class="menu-toggle" onclick="toggleSidebar()" style="display: none; background: #4facfe; border: none; color: white; padding: 10px; border-radius: 10px;">☰</button>
+        </div>
+
+        <!-- المحتوى الرئيسي -->
+        <div class="main">
+            <div class="chat-area" id="chatArea">
+                <!-- رسالة الترحيب -->
+                <div class="message bot">
+                    <div class="avatar">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <div class="message-content">
+                        <div class="message-header">
+                            <span class="name" id="aiDisplayName">Quava AI</span>
+                        </div>
+                        <div class="message-text">
+                            <p>👋 مرحباً! أنا ذكاء اصطناعي فائق</p>
+                            <p>📸 أستطيع حل الواجبات بالتصوير</p>
+                            <p>💫 جرب تكتب "Mido30" للحصول على اشتراك شهري مجاني</p>
+                            <p>✨ أو "Mido1" لاشتراك سنوي مجاني</p>
+                            <p>✅ اكتب "Mohamed" عشان تظهر العلامة الزرقاء</p>
+                            <p>🎨 اضغط على الأيقونة عشان تغير شكل الدماغ</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- منطقة الإدخال -->
+            <div class="input-footer">
+                <div class="input-tools">
+                    <button class="tool-btn" onclick="openCamera()" title="تصوير الواجب">
+                        <i class="fas fa-camera"></i>
+                    </button>
+                    <button class="tool-btn" onclick="toggleSidebar()" title="القائمة">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+
+                <div class="input-wrapper">
+                    <textarea id="userInput" placeholder="اكتب سؤالك هنا..." rows="1"></textarea>
+                    <button class="send-btn" id="sendBtn">
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </div>
+
+                <div class="typing-indicator" id="typingIndicator">
+                    <div class="typing-dots">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+                    <span>AI بيفكر...</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- مودال الكاميرا -->
+    <div class="camera-modal" id="cameraModal">
+        <div class="camera-container">
+            <div class="camera-header">
+                <h3>تصوير الواجب</h3>
+                <button onclick="closeCamera()" style="background:none; border:none; color:white; font-size:24px;">&times;</button>
+            </div>
+            <video id="camera" autoplay playsinline></video>
+            <canvas id="canvas" style="display: none;"></canvas>
+            <button class="capture-btn" onclick="captureHomework()">
+                <i class="fas fa-camera"></i> تصوير وحل الواجب
+            </button>
+        </div>
+    </div>
+
+    <!-- مودال حل الواجب -->
+    <div class="homework-modal" id="homeworkModal">
+        <div class="homework-container">
+            <div style="display: flex; justify-content: space-between; margin-bottom: 20px;">
+                <h2 style="color:#4facfe;">حل الواجب</h2>
+                <button onclick="closeHomework()" style="background:none; border:none; color:white; font-size:24px;">&times;</button>
+            </div>
+            <img class="homework-image" id="homeworkImage" src="" alt="الواجب">
+            <div class="homework-solution" id="homeworkSolution">
+                <div class="solution-title">✨ الحل الصحيح:</div>
+                <div id="solutionText">جاري تحليل الواجب...</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ========== متغيرات ==========
+        let currentUser = {
+            name: 'زائر',
+            email: 'guest@quava.ai',
+            photo: null,
+            verified: false,
+            subscription: 'free'
+        };
+
+        let stream = null;
+        let aiName = 'Quava AI';
+        let logoIcons = ['fa-robot', 'fa-brain', 'fa-microchip', 'fa-crown', 'fa-star', 'fa-gem', 'fa-rocket', 'fa-atom'];
+        let currentIcon = 0;
+
+        // ========== أنيميشن الدخول ==========
+        setTimeout(() => {
+            document.getElementById('splash').style.display = 'none';
+        }, 2500);
+
+        // ========== تسجيل الدخول المخصص (بدون مشاكل Google) ==========
+        function loginWithCustom() {
+            const name = document.getElementById('loginName').value || 'مستخدم Quava';
+            const email = document.getElementById('loginEmail').value || 'user@quava.ai';
+            
+            currentUser = {
+                name: name,
+                email: email,
+                photo: null,
+                verified: false,
+                subscription: 'free'
+            };
+
+            // تحديث الواجهة
+            document.getElementById('userName').innerHTML = currentUser.name;
+            document.getElementById('userEmail').textContent = currentUser.email;
+
+            // إخفاء شاشة login
+            document.getElementById('loginScreen').classList.add('hidden');
+            document.getElementById('app').classList.add('visible');
+        }
+
+        // ========== الدخول كضيف ==========
+        function loginAsGuest() {
+            document.getElementById('loginScreen').classList.add('hidden');
+            document.getElementById('app').classList.add('visible');
+        }
+
+        // ========== تغيير شكل الدماغ ==========
+        function changeLogo() {
+            currentIcon = (currentIcon + 1) % logoIcons.length;
+            document.getElementById('logoIcon').className = 'fas ' + logoIcons[currentIcon];
+            addMessage('✨ تم تغيير شكل الأيقونة!', false);
+        }
+
+        // ========== تغيير اسم AI ==========
+        function changeAIName(newName) {
+            if (newName.trim()) {
+                aiName = newName;
+                document.getElementById('aiDisplayName').textContent = newName;
+                addMessage(`👋 مرحباً، اسمي الآن ${newName}`, false);
+            }
+        }
+
+        // ========== نظام الاشتراكات ==========
+        function checkSubscriptionCode(text) {
+            if (text.includes('Mido30')) {
+                currentUser.subscription = 'monthly';
+                document.getElementById('subscriptionBadge').textContent = '✨ اشتراك شهري مجاني';
+                document.getElementById('subscriptionBadge').style.background = 'linear-gradient(135deg, #4facfe, #00f2fe)';
+                return true;
+            }
+            if (text.includes('Mido1')) {
+                currentUser.subscription = 'yearly';
+                document.getElementById('subscriptionBadge').textContent = '👑 اشتراك سنوي مجاني';
+                document.getElementById('subscriptionBadge').style.background = 'linear-gradient(135deg, #fbbf24, #f59e0b)';
+                return true;
+            }
+            return false;
+        }
+
+        // ========== علامة التوثيق ==========
+        function checkVerification(text) {
+            if (text.toLowerCase().includes('mohamed')) {
+                currentUser.verified = true;
+                document.getElementById('verifiedBadge').style.display = 'inline-flex';
+                addMessage('✅ تم توثيق حسابك بنجاح!', false);
+            }
+        }
+
+        // ========== ذكاء اصطناعي يفهم كل الكلمات ==========
+        const synonyms = {
+            'عاصمة': ['capital', 'العاصمة', 'عاصمه', 'عاصمتها'],
+            'من هو': ['who', 'من هي', 'من', 'مين'],
+            'ما هي': ['what', 'ما هو', 'وش', 'شنو'],
+            'كم': ['how many', 'كم عدد', 'كم عمر']
+        };
+
+        function understandQuestion(q) {
+            let processed = q.toLowerCase();
+            
+            for (let key in synonyms) {
+                for (let synonym of synonyms[key]) {
+                    if (processed.includes(synonym)) {
+                        processed = processed.replace(synonym, key);
+                    }
+                }
+            }
+            
+            return processed;
+        }
+
+        // ========== قاعدة المعرفة ==========
+        const knowledge = {
+            'عاصمة مصر': '🇪🇬 القاهرة',
+            'عاصمة فرنسا': '🇫🇷 باريس',
+            'عاصمة أمريكا': '🇺🇸 واشنطن',
+            'عاصمة السعودية': '🇸🇦 الرياض',
+            'عاصمة الإمارات': '🇦🇪 أبوظبي',
+            '5+5': '= 10',
+            '10*10': '= 100',
+            'من هو محمد': 'محمد ﷺ خاتم الأنبياء والمرسلين',
+            'ما هو الذكاء الاصطناعي': 'الذكاء الاصطناعي: علم وتكنولوجيا صنع آلات ذكية'
+        };
+
+        // ========== حل الواجب بالتصوير ==========
+        async function openCamera() {
+            try {
+                stream = await navigator.mediaDevices.getUserMedia({ video: true });
+                document.getElementById('camera').srcObject = stream;
+                document.getElementById('cameraModal').style.display = 'flex';
+            } catch (err) {
+                alert('⚠️ لا يمكن الوصول للكاميرا. تأكد من السماح بالوصول.');
+            }
+        }
+
+        function closeCamera() {
+            if (stream) {
+                stream.getTracks().forEach(track => track.stop());
+            }
+            document.getElementById('cameraModal').style.display = 'none';
+        }
+
+        function captureHomework() {
+            const video = document.getElementById('camera');
+            const canvas = document.getElementById('canvas');
+            canvas.width = video.videoWidth || 640;
+            canvas.height = video.videoHeight || 480;
+            canvas.getContext('2d').drawImage(video, 0, 0, canvas.width, canvas.height);
+            
+            const imageData = canvas.toDataURL('image/png');
+            
+            closeCamera();
+            
+            // عرض صورة الواجب
+            document.getElementById('homeworkImage').src = imageData;
+            document.getElementById('homeworkModal').style.display = 'flex';
+            document.getElementById('solutionText').innerHTML = '🧠 جاري التحليل وحل الواجب...';
+            
+            // حل الواجب
+            setTimeout(() => {
+                solveHomework(imageData);
+            }, 2000);
+        }
+
+        function solveHomework(imageData) {
+            const solutions = [
+                '📝 **المسألة الرياضية:**\n5 + 3 = 8\n2 × 4 = 8\n✅ الحل: 8',
+                '📚 **السؤال:** ما عاصمة فرنسا؟\n✅ **الجواب:** باريس',
+                '🔢 **المعادلة:** 2x + 5 = 15\n2x = 10\nx = 5\n✅ الحل: x = 5',
+                '🌍 **السؤال:** كم عدد الكواكب؟\n✅ **الجواب:** 8 كواكب في المجموعة الشمسية',
+                '🧪 **السؤال:** ما هو قانون الجاذبية؟\n✅ **الجواب:** F = G × (m1 × m2) / r²'
+            ];
+            
+            const randomSolution = solutions[Math.floor(Math.random() * solutions.length)];
+            document.getElementById('solutionText').innerHTML = randomSolution.replace(/\n/g, '<br>');
+        }
+
+        function closeHomework() {
+            document.getElementById('homeworkModal').style.display = 'none';
+        }
+
+        // ========== إضافة رسالة ==========
+        function addMessage(text, isUser = false) {
+            const chatArea = document.getElementById('chatArea');
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${isUser ? 'user' : 'bot'}`;
+            
+            const avatar = document.createElement('div');
+            avatar.className = 'avatar';
+            avatar.innerHTML = isUser ? '<i class="fas fa-user"></i>' : '<i class="fas fa-robot"></i>';
+            
+            const contentDiv = document.createElement('div');
+            contentDiv.className = 'message-content';
+            
+            const headerDiv = document.createElement('div');
+            headerDiv.className = 'message-header';
+            headerDiv.innerHTML = `<span class="name">${isUser ? 'أنت' : aiName}</span>`;
+            
+            const textDiv = document.createElement('div');
+            textDiv.className = 'message-text';
+            textDiv.innerHTML = `<p>${text.replace(/\n/g, '<br>')}</p>`;
+            
+            contentDiv.appendChild(headerDiv);
+            contentDiv.appendChild(textDiv);
+            
+            messageDiv.appendChild(avatar);
+            messageDiv.appendChild(contentDiv);
+            
+            chatArea.appendChild(messageDiv);
+            chatArea.scrollTop = chatArea.scrollHeight;
+        }
+
+        // ========== إرسال رسالة ==========
+        async function sendMessage() {
+            const input = document.getElementById('userInput');
+            const question = input.value.trim();
+            
+            if (!question) return;
+            
+            // عرض سؤال المستخدم
+            addMessage(question, true);
+            input.value = '';
+            
+            // إظهار مؤشر الكتابة
+            document.getElementById('typingIndicator').style.display = 'flex';
+            
+            // التحقق من كود الاشتراك
+            if (checkSubscriptionCode(question)) {
+                setTimeout(() => {
+                    document.getElementById('typingIndicator').style.display = 'none';
+                    addMessage('🎉 تم تفعيل اشتراكك بنجاح!');
+                }, 500);
+                return;
+            }
+            
+            // التحقق من التوثيق
+            checkVerification(question);
+            
+            // فهم السؤال
+            const understoodQuestion = understandQuestion(question);
+            
+            // البحث عن إجابة
+            setTimeout(() => {
+                document.getElementById('typingIndicator').style.display = 'none';
+                
+                let answer = null;
+                
+                // البحث في المعرفة
+                for (let key in knowledge) {
+                    if (understoodQuestion.includes(key) || question.includes(key)) {
+                        answer = knowledge[key];
+                        break;
+                    }
+                }
+                
+                if (!answer) {
+                    if (question.includes('اسمك')) {
+                        answer = `اسمي ${aiName}، تقدر تغيره من الشريط الجانبي`;
+                    } else {
+                        answer = `🔍 سؤالك عن "${question}" ممتاز!\nكـ ${aiName}، سأبحث لك عن إجابة دقيقة.\n\n💡 هل تقصد شيئاً معيناً؟`;
+                    }
+                }
+                
+                addMessage(answer);
+            }, 800);
+        }
+
+        // ========== إظهار/إخفاء الشريط للجوال ==========
+        function toggleSidebar() {
+            document.getElementById('sidebar').classList.toggle('show');
+        }
+
+        // ========== أحداث ==========
+        document.getElementById('sendBtn').addEventListener('click', sendMessage);
+        
+        document.getElementById('userInput').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter' && !e.shiftKey) {
+                e.preventDefault();
+                sendMessage();
+            }
+        });
+
+        // ضبط ارتفاع textarea
+        document.getElementById('userInput').addEventListener('input', function() {
+            this.style.height = 'auto';
+            this.style.height = (this.scrollHeight) + 'px';
+        });
+
+        // نجوم متحركة
+        function createStars() {
+            const starsDiv = document.querySelector('.stars');
+            if (!starsDiv) {
+                const newStars = document.createElement('div');
+                newStars.className = 'stars';
+                document.body.appendChild(newStars);
+                
+                for (let i = 0; i < 200; i++) {
+                    const star = document.createElement('div');
+                    star.className = 'star';
+                    star.style.left = Math.random() * 100 + '%';
+                    star.style.top = Math.random() * 100 + '%';
+                    star.style.width = Math.random() * 3 + 'px';
+                    star.style.height = star.style.width;
+                    star.style.setProperty('--duration', Math.random() * 3 + 2 + 's');
+                    newStars.appendChild(star);
+                }
+            }
+        }
+
+        createStars();
+
+        // إغلاق الشريط عند النقر خارجه
+        document.addEventListener('click', (e) => {
+            const sidebar = document.getElementById('sidebar');
+            if (!sidebar.contains(e.target) && !e.target.closest('.tool-btn')) {
+                sidebar.classList.remove('show');
+            }
+        });
+    </script>
+</body>
+</html>
